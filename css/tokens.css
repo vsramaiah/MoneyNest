@@ -1,0 +1,76 @@
+@font-face{font-family:Alata;src:url('../fonts/Alata-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('../fonts/InstrumentSans-Variable.ttf') format('truetype');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:'Spline Sans Mono';src:url('../fonts/SplineSansMono-Variable.ttf') format('truetype');font-style:normal;font-weight:400 600;font-display:swap}
+@font-face{font-family:'Material Symbols Rounded';src:url('../fonts/MaterialSymbolsRounded-MoneyNest-v2.woff2') format('woff2');font-style:normal;font-weight:100 700;font-display:block}
+
+:root{
+  --font-body:"Instrument Sans","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --primary:#102359;--primary-strong:#102359;--green:#006D39;--income:#006D39;--expense:#B3361B;--gold:#E3A317;
+  --primary-soft:#E4ECFB;
+  --accent:#07804A;
+  --accent-soft:#E3F2EA;
+  --green-soft:#E3F2EA;
+  --red-soft:#F8E6E1;
+  --transfer:#2457C5;
+  --account-summary-header:#102359;
+  --account-summary-shadow:0 7px 18px rgba(24,55,39,.06);
+  --home-navy:#102359;
+  --background:#F7F6F2;
+  --surface:#FFFFFF;
+  --surface-soft:#F7F6F2;
+  --surface-warm:#FBF0D2;
+  --card:#FFFFFF;
+  --panel:#FFFFFF;
+  --panel-soft:#F7F6F2;
+  --text-primary:#1B2333;
+  --text:#1B2333;
+  --text-secondary:#5B6577;
+  --muted:#5B6577;
+  --text-tertiary:#5B6577;
+  --border:#D5D4CE;
+  --border-strong:#B7B5AC;
+  --outline-soft:#E2E6DF;
+  --surface-lavender:#E9EAF2;
+  --outline-lavender:#D9DCE7;
+  --navy-deep:#000E3A;
+  --gold-foreground:#765300;
+  --line:#D5D4CE;
+  --expense-soft:#F8E6E1;
+  --income-soft:#E3F2EA;
+  --warn:#6B5A1E;
+  --warn-soft:#FBF0D2;
+  --gold-soft:#FBF0D2;
+  --blue:#2457C5;
+  --blue-soft:#E4ECFB;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-8:32px;
+  --radius-sm:12px;
+  --radius-md:16px;
+  --radius-lg:20px;
+  --radius-xl:24px;
+  --radius-pill:999px;
+  --shadow-xs:none;
+  --shadow-sm:none;
+  --shadow:none;
+  --shadow-lg:none;
+  --font-xs:11px;
+  --font-sm:12px;
+  --font-md:12px;
+  --font-base:15px;
+  --font-lg:16px;
+  --font-xl:18px;
+  --font-2xl:22px;
+  --font-3xl:28px;
+  --font-4xl:40px;
+  --leading-tight:1.15;
+  --leading-normal:1.45;
+  --leading-relaxed:1.65;
+  --transition-fast:120ms ease;
+  --transition:200ms ease;
+  --transition-slow:320ms ease;
+}

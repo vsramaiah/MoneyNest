@@ -1,0 +1,72 @@
+{
+  "id": "./",
+  "name": "MoneyNest Expense and Smart Grocery Tracker",
+  "short_name": "MoneyNest",
+  "description": "Track grocery spending, expenses, transfers, and budgets fully offline on your device.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./moneynest-app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#102359",
+  "categories": [
+    "finance",
+    "shopping",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Open MoneyNest",
+      "short_name": "Open",
+      "description": "Launch the offline MoneyNest app shell.",
+      "url": "./moneynest-app.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Backup Data",
+      "short_name": "Backup",
+      "description": "Open MoneyNest and create a local backup.",
+      "url": "./moneynest-app.html#backup",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
