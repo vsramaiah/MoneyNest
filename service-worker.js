@@ -1,7 +1,7 @@
 // App shell (HTML + JS) is fetched from the network first, so a new deploy shows up on the next online
 // launch; the copy in the cache is only used when offline or on a very slow connection.
 // The release script derives VERSION from the app-shell contents.
-const VERSION = "moneynest-84145455";
+const VERSION = "moneynest-c3240807";
 const NETWORK_TIMEOUT_MS = 4000;
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
@@ -17,25 +17,25 @@ const APP_SHELL = [
   "./",
   "./index.html",
   "./moneynest-app.html",
-  "./css/tokens.css?v=moneynest-84145455",
-  "./css/styles.css?v=moneynest-84145455",
-  "./js/icons.js?v=moneynest-84145455",
-  "./js/money.js?v=moneynest-84145455",
-  "./js/accounts.js?v=moneynest-84145455",
-  "./js/reminder-utils.js?v=moneynest-84145455",
-  "./js/report-utils.js?v=moneynest-84145455",
-  "./js/local-store.js?v=moneynest-84145455",
-  "./js/ui-shell.js?v=moneynest-84145455",
-  "./js/app-state.js?v=moneynest-84145455",
-  "./js/backup-restore.js?v=moneynest-84145455",
-  "./js/price-utils.js?v=moneynest-84145455",
-  "./js/grocery-catalog.js?v=moneynest-84145455",
-  "./js/app.js?v=moneynest-84145455",
-  "./js/screens/reports.js?v=moneynest-84145455",
-  "./js/screens/calendar.js?v=moneynest-84145455",
-  "./js/screens/settings.js?v=moneynest-84145455",
-  "./js/boot.js?v=moneynest-84145455",
-  "./js/pwa.js?v=moneynest-84145455",
+  "./css/tokens.css?v=moneynest-c3240807",
+  "./css/styles.css?v=moneynest-c3240807",
+  "./js/icons.js?v=moneynest-c3240807",
+  "./js/money.js?v=moneynest-c3240807",
+  "./js/accounts.js?v=moneynest-c3240807",
+  "./js/reminder-utils.js?v=moneynest-c3240807",
+  "./js/report-utils.js?v=moneynest-c3240807",
+  "./js/local-store.js?v=moneynest-c3240807",
+  "./js/ui-shell.js?v=moneynest-c3240807",
+  "./js/app-state.js?v=moneynest-c3240807",
+  "./js/backup-restore.js?v=moneynest-c3240807",
+  "./js/price-utils.js?v=moneynest-c3240807",
+  "./js/grocery-catalog.js?v=moneynest-c3240807",
+  "./js/app.js?v=moneynest-c3240807",
+  "./js/screens/reports.js?v=moneynest-c3240807",
+  "./js/screens/calendar.js?v=moneynest-c3240807",
+  "./js/screens/settings.js?v=moneynest-c3240807",
+  "./js/boot.js?v=moneynest-c3240807",
+  "./js/pwa.js?v=moneynest-c3240807",
   "./fonts/Alata-Regular.ttf",
   "./fonts/InstrumentSans-Variable.ttf",
   "./fonts/SplineSansMono-Variable.ttf",

@@ -3843,7 +3843,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 /* Lightweight UI Motion Layer (respects prefers-reduced-motion) */
 @keyframes mnViewIn{
   from{opacity:0;transform:translateY(6px)}
-  to{opacity:1;transform:translateY(0)}
+  to{opacity:1;transform:none}
 }
 @keyframes mnFadeIn{
   from{opacity:0}
@@ -3863,7 +3863,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 }
 
 /* 1. Tab & view transitions */
-.view.on{animation:mnViewIn 220ms cubic-bezier(.22,1,.36,1) both}
+.view.on{animation:mnViewIn 220ms cubic-bezier(.22,1,.36,1) backwards}
 
 /* 2. Modals & bottom sheets */
 .overlay.on{animation:mnFadeIn 180ms ease both}
@@ -3875,10 +3875,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .overlay.on>.grocery-detail-card{animation:mnSheetIn 240ms cubic-bezier(.22,1,.36,1) both}
 
 /* 3. Snappy tap feedback micro-interactions */
-:is(.icon-btn,.home-update-button,.home-backup-dot-btn,.nav button,.tx-detail-actions button,.settings-quick-tile,#v-dash .home-reminder-actions button,.report-account-mode-toggle button,#v-hist .insights-tabchip,#v-add .f,.hello-edit-btn){
+:is(.icon-btn,.home-update-button,.home-backup-dot-btn,.nav button,.tx-detail-actions button,.settings-quick-tile,#v-dash .home-reminder-actions button,.report-account-mode-toggle button,#v-hist .insights-tabchip,.hello-edit-btn){
   transition:transform 140ms cubic-bezier(.22,1,.36,1),opacity 140ms ease,background-color 160ms ease,border-color 160ms ease
 }
-:is(.icon-btn,.home-update-button,.home-backup-dot-btn,.nav button,.tx-detail-actions button,.settings-quick-tile,#v-dash .home-reminder-actions button,.report-account-mode-toggle button,#v-hist .insights-tabchip,#v-add .f,.hello-edit-btn):active{
+:is(.icon-btn,.home-update-button,.home-backup-dot-btn,.nav button,.tx-detail-actions button,.settings-quick-tile,#v-dash .home-reminder-actions button,.report-account-mode-toggle button,#v-hist .insights-tabchip,.hello-edit-btn):active{
   transform:scale(.965)
 }
 
@@ -3890,7 +3890,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-hist .insights-tabchip{transition:background-color 180ms ease,color 180ms ease,transform 140ms cubic-bezier(.22,1,.36,1)}
 #v-dash .home-reminders-card,
 #v-hist .reports-section,
-#v-hist .insights-panel{animation:mnViewIn 220ms cubic-bezier(.22,1,.36,1) both}
+#v-hist .insights-panel{animation:mnViewIn 220ms cubic-bezier(.22,1,.36,1) backwards}
 
 /* 5. Toast, Undo snackbar & overdue backup dot pulse */
 #toast{transform:translate(-50%,-8px);transition:opacity 220ms ease,transform 220ms cubic-bezier(.22,1,.36,1)}
@@ -3965,5 +3965,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:380px){
   #v-dash .home-actions{gap:6px!important}
   #v-dash .home-action{padding:10px 4px!important}
-  #v-dash .home-action .action-content h3{font-size:11px!important}
+    #v-dash .home-action .action-content h3{font-size:11px!important}
 }
+
+/* Ensure date & time pickers sit cleanly above fixed bottom nav (.nav z-index: 997) */
+#wrap .date-picker-popover,
+#wrap .time-picker-popover,
+#v-ins .csv-export-date-picker .date-picker-popover,
+#v-ins .reminder-date-picker .date-picker-popover{z-index:1100!important}

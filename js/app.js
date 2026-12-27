@@ -2740,6 +2740,8 @@ function positionDatePickerInViewport(trigger,picker){
   }
   const triggerRect=trigger.getBoundingClientRect();
   const padding=12;
+  const bottomNavHeight=document.querySelector('nav.nav')?.getBoundingClientRect?.().height||0;
+  const bottomLimit=window.innerHeight-Math.max(padding,bottomNavHeight+8);
   const width=Math.max(0,Math.min(360,window.innerWidth-padding*2));
   picker.style.position='fixed';
   picker.style.left=`${padding}px`;
@@ -2747,14 +2749,14 @@ function positionDatePickerInViewport(trigger,picker){
   picker.style.top=`${padding}px`;
   picker.style.width=`${width}px`;
   picker.style.maxWidth=`${width}px`;
-  picker.style.maxHeight=`${Math.max(180,window.innerHeight-padding*2)}px`;
+  picker.style.maxHeight=`${Math.max(180,bottomLimit-padding)}px`;
   picker.style.overflowY='auto';
   picker.style.transform='none';
   const pickerHeight=picker.getBoundingClientRect().height;
   const left=Math.max(padding,Math.min(triggerRect.left,window.innerWidth-width-padding));
   let top=triggerRect.bottom+6;
-  if(top+pickerHeight>window.innerHeight-padding)top=triggerRect.top-pickerHeight-6;
-  top=Math.max(padding,Math.min(top,window.innerHeight-pickerHeight-padding));
+  if(top+pickerHeight>bottomLimit)top=triggerRect.top-pickerHeight-6;
+  top=Math.max(padding,Math.min(top,bottomLimit-pickerHeight));
   picker.style.left=`${left}px`;
   picker.style.top=`${top}px`;
 }
@@ -2785,6 +2787,16 @@ function renderEntryDatePicker(){
     event.stopPropagation();
     shiftEntryDatePickerMonth(Number(button.dataset.dateMonthShift));
   }));
+  picker.querySelectorAll('[data-action="select-entry-date"]').forEach(button=>button.addEventListener('click',event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    selectEntryDate(Number(button.dataset.year),Number(button.dataset.month),Number(button.dataset.day));
+  }));
+  picker.querySelector('[data-action="select-entry-date-today"]')?.addEventListener('click',event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    selectEntryDateToday();
+  });
   positionDatePickerInViewport(document.getElementById('datePickerTrigger'),picker);
 }
 function toggleEntryDatePicker(){
@@ -2825,6 +2837,21 @@ function renderEntryTimePicker(){
   ];
   picker.innerHTML=`<div class="time-picker-columns">${columns.map(column=>`<div class="time-picker-column"><span class="time-picker-column-title">${column.title}</span><div class="time-picker-options" data-time-list="${column.key}" role="listbox" aria-label="${column.title}">${column.items.map(item=>`<button type="button" class="time-picker-option" role="option" aria-selected="${item===values[column.key]}"${item===values[column.key]?' data-selected="true"':''} data-action="select-entry-time" data-time-part="${safeText(column.key)}" data-time-value="${safeText(item)}">${item}</button>`).join('')}</div></div>`).join('')}</div><div class="time-picker-footer"><button type="button" class="time-picker-action" data-action="use-current-entry-time">Use Now</button><button type="button" class="time-picker-action primary" data-action="apply-entry-time">Apply Time</button></div>`;
   picker.querySelectorAll('[data-selected="true"]').forEach(option=>option.parentElement.scrollTop=Math.max(0,option.offsetTop-option.parentElement.offsetTop-(option.parentElement.clientHeight-option.offsetHeight)/2));
+  picker.querySelectorAll('[data-action="select-entry-time"]').forEach(button=>button.addEventListener('click',event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    selectEntryTime(button.dataset.timePart,button.dataset.timeValue);
+  }));
+  picker.querySelector('[data-action="use-current-entry-time"]')?.addEventListener('click',event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    useCurrentEntryTime();
+  });
+  picker.querySelector('[data-action="apply-entry-time"]')?.addEventListener('click',event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    applyEntryTime();
+  });
 }
 function toggleEntryTimePicker(){
   const picker=document.getElementById('entryTimePicker');
@@ -2950,9 +2977,10 @@ function selectReminderDateToday(){
   selectReminderDate(today.getFullYear(),today.getMonth(),today.getDate());
 }
 document.addEventListener('click',event=>{
-  const field=event.target.closest?.('.dt-field');
-  if(field||event.target.closest?.('.reminder-date-picker')) return;
-  for(const which of ['start','end']){const name=which==='start'?'Start':'End',picker=document.getElementById(`csvExport${name}Picker`);if(picker&&!picker.hidden&&!event.target.closest?.('.csv-export-date-picker')){picker.hidden=true;document.getElementById(`csvExport${name}Trigger`)?.setAttribute('aria-expanded','false')}}
+  const path=typeof event.composedPath==='function'?event.composedPath():[];
+  const inSelector=sel=>path.some(el=>el?.matches?.(sel))||!!event.target?.closest?.(sel);
+  if(inSelector('.dt-field')||inSelector('.reminder-date-picker')) return;
+  for(const which of ['start','end']){const name=which==='start'?'Start':'End',picker=document.getElementById(`csvExport${name}Picker`);if(picker&&!picker.hidden&&!inSelector('.csv-export-date-picker')){picker.hidden=true;document.getElementById(`csvExport${name}Trigger`)?.setAttribute('aria-expanded','false')}}
   const picker=document.getElementById('entryDatePicker');
   const trigger=document.getElementById('datePickerTrigger');
   if(picker&&!picker.hidden){picker.hidden=true;trigger?.setAttribute('aria-expanded','false');}

@@ -48,9 +48,9 @@ function renderCsvDatePicker(which){
   const tail=(7-((firstDay+daysInMonth)%7))%7;
   days+=Array.from({length:tail},(_,index)=>`<span class="date-picker-day spillover" aria-hidden="true">${index+1}</span>`).join('');
   picker.innerHTML=`${datePickerHeaderHtml(viewMonth,'data-csv-month-shift="-1"','data-csv-month-shift="1"','data-csv-today')}<div class="date-picker-weekdays">${weekdays.map(day=>`<span>${day}</span>`).join('')}</div><div class="date-picker-days">${days}</div>`;
-  picker.querySelectorAll('[data-csv-month-shift]').forEach(button=>button.addEventListener('click',()=>{csvExportPickerMonths[which]=new Date(year,month+Number(button.dataset.csvMonthShift),1);renderCsvDatePicker(which)}));
-  picker.querySelectorAll('[data-csv-date]').forEach(button=>button.addEventListener('click',()=>selectCsvDate(which,button.dataset.csvDate)));
-  picker.querySelector('[data-csv-today]')?.addEventListener('click',()=>selectCsvDate(which,today));
+  picker.querySelectorAll('[data-csv-month-shift]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();csvExportPickerMonths[which]=new Date(year,month+Number(button.dataset.csvMonthShift),1);renderCsvDatePicker(which)}));
+  picker.querySelectorAll('[data-csv-date]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();selectCsvDate(which,button.dataset.csvDate)}));
+  picker.querySelector('[data-csv-today]')?.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();selectCsvDate(which,today)});
   positionDatePickerInViewport(document.getElementById(`csvExport${which==='start'?'Start':'End'}Trigger`),picker);
 }
 function toggleCsvDatePicker(which){
