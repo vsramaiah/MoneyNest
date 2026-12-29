@@ -2382,7 +2382,7 @@ function renderExpDrillDown(){
   if(l3&&EXPENSE_TREE[l1]?.sub?.[l2]?.sub?.[l3]) crumbs.push(`<span class="add-breadcrumb-sep"><span class="material-symbols-rounded">chevron_right</span></span><span class="add-breadcrumb-item current">${coloredIconBadge(EXPENSE_TREE[l1].sub[l2].sub[l3].icon,{label:l3,size:'sm'})}<span>${safeText(getCategoryLabel(l1,l2,l3))}</span></span>`);
   bc.style.display=crumbs.length?'flex':'none';
   bc.innerHTML=crumbs.join('');
-  if(l1) bc.insertAdjacentHTML('beforeend',`<button type="button" class="add-breadcrumb-change" data-action="change-entry-category">${iconHtml('chevron_left')}Back</button>`);
+  if(l1) bc.insertAdjacentHTML('beforeend',`<button type="button" class="add-breadcrumb-change" data-action="change-entry-category" aria-label="Back" title="Back">${iconHtml('chevron_left')}</button>`);
 
   // Determine which level to render
   let node=null, level=0, label='Category';
@@ -3560,7 +3560,7 @@ function showExpForm(){
   }
   form.style.display='block';
   const categoryBreadcrumb=document.getElementById('expBreadcrumb');
-  if(meta.type==='expense'&&expState.l1&&categoryBreadcrumb&&!categoryBreadcrumb.querySelector('.add-breadcrumb-change')) categoryBreadcrumb.insertAdjacentHTML('beforeend',`<button type="button" class="add-breadcrumb-change" data-action="change-entry-category">${iconHtml('chevron_left')}Back</button>`);
+  if(meta.type==='expense'&&expState.l1&&categoryBreadcrumb&&!categoryBreadcrumb.querySelector('.add-breadcrumb-change')) categoryBreadcrumb.insertAdjacentHTML('beforeend',`<button type="button" class="add-breadcrumb-change" data-action="change-entry-category" aria-label="Back" title="Back">${iconHtml('chevron_left')}</button>`);
 }
 
 function updateLiveFuelStats(){

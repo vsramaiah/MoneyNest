@@ -233,7 +233,7 @@ You can also use **Import CSV** to bulk-import statements through a preview wiza
 - **App Lock** lets you set an optional local 4-digit PIN screen (*"Additional layer of on-device access protection — does not encrypt stored data or backups."*). When enabled, a **Lock** button appears in the Home header.
 - **Install MoneyNest** offers the browser install action when available, and iOS installation guidance otherwise.
 - **Clear Local Data** permanently removes MoneyNest data stored on this device. Download a backup first if you want to keep a copy.
-- The About area displays the app version (`v2.3.4`) and VISIRA credit.
+- The About area displays the app version (`v2.1.0`) and VISIRA credit.
 
 ## How totals work
 
@@ -340,7 +340,7 @@ For Android packaging, PWABuilder can use the live HTTPS URL. iPhone and iPad us
 | `manifest.json`, `service-worker.js`, `offline.html` | PWA metadata, offline cache, and fallback page. |
 | `tests/` | Node.js automated tests. |
 
-App version: 2.3.4
+App version: 2.1.0
 
 ## Credits
 

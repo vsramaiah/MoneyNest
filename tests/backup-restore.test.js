@@ -10,7 +10,7 @@ function backupContext(navigator, click = () => {}) {
   const stored = new Map();
   const context = {
     navigator, Blob, File, Date, console,
-    window: { MoneyNestLocalStore: { SUPPORTED_SCHEMA: 10 }, MoneyNestPriceUtils: { APP_VERSION: '2.3.4' } },
+    window: { MoneyNestLocalStore: { SUPPORTED_SCHEMA: 10 }, MoneyNestPriceUtils: { APP_VERSION: '2.1.0' } },
     purchases: [], expenses: [], incomes: [], transfers: [], monthlyBudgets: {}, catBudgetsByMonth: {}, categoryLabels: {}, reminders: [], favorites: [], accounts: [], groceryItems: [],
     getDefaultPayer: () => '', getProfileName: () => 'Asha', getBackupStamp: () => 'stamp',
     PROFILE_NAME_KEY: 'profile', DEFAULT_PAYER_KEY: 'payer',
@@ -36,7 +36,7 @@ test('backup snapshots include accounts and grocery catalog in schema 10', () =>
   context.accounts.push({ id: 'bank', name: 'Bank', type: 'bank', openingPaise: 2500, archived: false });
   const backup = context.buildBackupSnapshot();
   assert.equal(backup.schemaVersion, 10);
-  assert.equal(backup.appVersion, '2.3.4');
+  assert.equal(backup.appVersion, '2.1.0');
   assert.equal(backup.profileName, 'Asha');
   assert.equal(backup.accounts[0].openingPaise, 2500);
 });
@@ -90,7 +90,7 @@ test('restore undo notice dismisses after five seconds and expires its snapshot'
 
 test('undo restore reapplies the snapshot and restores profile preferences', () => {
   const { context, stored, events } = backupContext({});
-  const snapshot = { app: 'MoneyNest', appVersion: '2.3.4', schemaVersion: 10, profileName: 'Asha', defaultPayer: 'Ram' };
+  const snapshot = { app: 'MoneyNest', appVersion: '2.1.0', schemaVersion: 10, profileName: 'Asha', defaultPayer: 'Ram' };
   stored.set('mn_restore_undo_v1', JSON.stringify(snapshot));
   context.validateBackupShape = () => ({ ok: true });
   context.applyState = data => { events.push(['apply', data]); return { repairs: 0 }; };

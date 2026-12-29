@@ -3,7 +3,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.MoneyNestPriceUtils = api;
 })(typeof window !== 'undefined' ? window : null, function () {
-  const APP_VERSION = '2.3.4';
+  const APP_VERSION = '2.1.0';
   const UNIT_CONVERSIONS = Object.freeze({
     g: ['kg', 1000], gm: ['kg', 1000], gms: ['kg', 1000], gram: ['kg', 1000], grams: ['kg', 1000],
     kg: ['kg', 1], kilogram: ['kg', 1], kilograms: ['kg', 1],

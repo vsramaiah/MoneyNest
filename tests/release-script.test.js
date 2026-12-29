@@ -28,8 +28,8 @@ test('release script is deterministic and changes hash when shell content change
     const updatedHtml = fs.readFileSync(path.join(dir, 'moneynest-app.html'), 'utf8');
     assert.match(updatedHtml, /css\/styles\.css\?v=moneynest-[0-9a-f]{8}/);
     assert.match(updatedHtml, /js\/money\.js\?v=moneynest-[0-9a-f]{8}/);
-    assert.match(fs.readFileSync(path.join(dir, 'README.md'), 'utf8'), /App version: 2\.3\.4/);
-    assert.doesNotMatch(JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')).description, /v2\.3\.4/);
+    assert.match(fs.readFileSync(path.join(dir, 'README.md'), 'utf8'), /App version: 2\.1\.0/);
+    assert.doesNotMatch(JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')).description, /v2\.1\.0/);
     fs.writeFileSync(path.join(dir, 'index.html'), 'two');
     assert.notEqual(run(), first);
   } finally {

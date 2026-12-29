@@ -3604,8 +3604,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-add .dt-shell{padding:0;border:0;background:transparent;box-shadow:none}
 #v-add .dt-field>label{margin-bottom:8px}
 #v-add .add-breadcrumb{display:flex;align-items:center;min-height:54px;padding:8px 10px;border:1px solid #D5D4CE;border-radius:14px;background:#fff;color:#102359}
-#v-add .add-breadcrumb-change{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;min-height:36px;margin-left:auto;padding:0 12px;border:1px solid #D5D4CE;border-radius:10px;background:#F2F0EB;color:#102359;font:600 13px 'Instrument Sans',sans-serif;cursor:pointer}
-#v-add .add-breadcrumb-change svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#v-add .add-breadcrumb-change{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;min-height:34px;margin-left:auto;padding:0;border:1px solid #D5D4CE;border-radius:10px;background:#F2F0EB;color:#102359;cursor:pointer}
+#v-add .add-breadcrumb-change svg{width:18px;height:18px;fill:currentColor;stroke:none}
 #v-add .add-breadcrumb-item{gap:6px;font-size:13px;color:#102359}
 #v-add .add-breadcrumb .icon-badge-sm{width:30px;height:30px;border-radius:10px}
 #v-add .add-breadcrumb-sep{width:14px;height:30px}
