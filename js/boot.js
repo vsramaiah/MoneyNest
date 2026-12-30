@@ -82,6 +82,8 @@ const DELEGATED_CLICK_ACTIONS={
   'open-backup-settings':()=>openBackupSettings(),
   'open-calendar-view':()=>openCalendarView(),
   'open-categories-manager':()=>openCategoriesManager(),
+  'shift-cat-mgr-month':el=>shiftCategoryManagerMonth(Number(el.dataset.delta)),
+  'copy-prev-month-limits':()=>copyPreviousMonthCategoryLimits(),
   'open-favorites-list':()=>openFavoritesList(),
   'open-header-search':()=>openHeaderSearch(),
   'open-insights-categories':()=>openInsightsCategories(),
@@ -334,6 +336,7 @@ document.addEventListener('click',event=>{
     const homeLockBtn=document.getElementById('homeLockBtn');
     if(homeLockBtn) homeLockBtn.hidden=!isAppPinEnabled();
     if(isAppPinEnabled()) lockAppNow();
+    document.documentElement.classList.remove('mn-pin-locked');
     if(location.hash==='#backup'){
       goTab('ins',document.getElementById('navIns'));
       document.getElementById('backupInfo')?.scrollIntoView({block:'center'});

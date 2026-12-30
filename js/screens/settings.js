@@ -364,16 +364,76 @@ function categoryManagerLimitField(path,budgets){
   return `<label class="category-manager-limit" aria-label="${safeText(path.join(' '))} monthly cap"><span aria-hidden="true">₹</span><input id="${safeText(id)}" data-budget-path="${safeText(key)}" data-money-input type="text" inputmode="decimal" autocomplete="off" value="${safeText(window.MoneyNestMoney.formatMoneyInput(value))}" placeholder="limit" aria-label="${safeText(path.join(' '))} monthly limit" data-input-action="update-category-manager-total"></label>`;
 }
 
+function updateCategoryCapWarnings(){
+  document.querySelectorAll('#catMgrFields .category-editor-group').forEach(group=>{
+    const warn=group.querySelector('.category-cap-warning');
+    if(!warn) return;
+    const parentInput=group.querySelector('.category-manager-category-row input[data-budget-path]');
+    const subInputs=[...group.querySelectorAll('.category-inline-list input[data-budget-path]')];
+    let parentPaise=0;
+    try{const v=window.MoneyNestMoney.parseMoneyInput(parentInput?.value||'');if(Number.isFinite(v)&&v>0)parentPaise=toPaise(parentInput.value);}catch(error){parentPaise=0;}
+    const subPaise=subInputs.reduce((sum,input)=>{
+      try{const v=window.MoneyNestMoney.parseMoneyInput(input.value||'');return sum+(Number.isFinite(v)&&v>0?toPaise(input.value):0);}catch(error){return sum;}
+    },0);
+    if(parentPaise>0&&subPaise>parentPaise){
+      warn.textContent=`Sub-category limits total ${fmt(subPaise)} (${fmt(subPaise-parentPaise)} over the ${fmt(parentPaise)} category cap).`;
+      warn.hidden=false;
+      group.classList.add('has-cap-warning');
+    }else{
+      warn.textContent='';
+      warn.hidden=true;
+      group.classList.remove('has-cap-warning');
+    }
+  });
+}
+
 function updateCategoryManagerTotal(){
   const total=[...document.querySelectorAll('#catMgrFields input[data-budget-path]')].reduce((sum,input)=>{let value;try{value=window.MoneyNestMoney.parseMoneyInput(input.value);}catch(error){return sum;}return sum+(value>0?toPaise(input.value):0);},0);
   const totalEl=document.getElementById('categoryManagerTotal');
   if(totalEl) totalEl.textContent=fmt(total);
+  updateCategoryCapWarnings();
 }
 
+let catMgrCursor=null;
+function getCatMgrCursor(){
+  if(!catMgrCursor) catMgrCursor=new Date((budgetCursor||new Date()).getFullYear(),(budgetCursor||new Date()).getMonth(),1);
+  return catMgrCursor;
+}
+function updateCategoryManagerMonthLabel(){
+  const el=document.getElementById('categoryManagerMonthLabel');
+  if(el) el.textContent=getCatMgrCursor().toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+}
+function shiftCategoryManagerMonth(delta){
+  const cur=getCatMgrCursor();
+  catMgrCursor=new Date(cur.getFullYear(),cur.getMonth()+delta,1);
+  renderCategoryManager();
+}
+function copyPreviousMonthCategoryLimits(){
+  const cur=getCatMgrCursor();
+  const prevMonth=new Date(cur.getFullYear(),cur.getMonth()-1,1);
+  const prevLabel=prevMonth.toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+  const prevBudgets=getCategoryBudgetsForMonth(prevMonth);
+  const hasAny=Object.values(prevBudgets).some(v=>Number(v)>0);
+  if(!hasAny){
+    toast(`No limits saved in ${prevLabel} to copy`);
+    return;
+  }
+  const inputs=[...document.querySelectorAll('#catMgrFields input[data-budget-path]')];
+  inputs.forEach(input=>{
+    const path=input.dataset.budgetPath||'';
+    const parts=path.split('>').filter(Boolean);
+    const val=categoryManagerBudgetValue(parts,prevBudgets);
+    input.value=val?window.MoneyNestMoney.formatMoneyInput(val):'';
+  });
+  updateCategoryManagerTotal();
+  toast(`Copied limits from ${prevLabel} — tap Save to apply`);
+}
 function renderCategoryManager(){
   const wrap=document.getElementById('catMgrFields');
   if(!wrap) return;
-  const budgets=getCategoryBudgetsForMonth(budgetCursor);
+  const activeCursor=getCatMgrCursor();
+  updateCategoryManagerMonthLabel();
+  const budgets=getCategoryBudgetsForMonth(activeCursor);
   const rows=[];
   getSortedCategoryEntries(EXPENSE_TREE).forEach(([cat,catNode])=>{
     const subcategories=getSortedCategoryEntries(catNode.sub,[cat]);
@@ -383,7 +443,7 @@ function renderCategoryManager(){
     }).join('');
   const catKey=safeText(cat),catId=encodeURIComponent(cat);
     const catPath=[cat],catPathKey=pathKey(catPath);
-    rows.push(`<article class="category-editor-group"><button type="button" class="category-editor-identity" aria-expanded="false" aria-controls="categoryBody_${catId}" data-action="toggle-category-editor" data-category-key="${catKey}"><span class="category-editor-icon" aria-hidden="true">${iconHtml(catNode.icon||'receipt_long')}</span><span class="category-editor-title"><strong>${safeText(getCategoryLabel(cat))}</strong><small>${subcategories.length} sub-categories</small></span>${iconHtml('keyboard_arrow_down','', 'category-editor-chevron')}</button><div class="category-editor-body" id="categoryBody_${catId}" hidden><div class="category-manager-field-head"><label for="cl_${safeText(catPathKey)}">Category name</label><span>Monthly cap</span></div><div class="category-manager-category-row"><div class="category-name-control"><input id="cl_${safeText(catPathKey)}" value="${safeText(getCategoryLabel(cat))}" data-path="${safeText(catPathKey)}" aria-label="${safeText(cat)} category name"><button type="button" class="category-inline-edit" aria-label="Edit category name" data-action="focus-prev-input">${iconHtml('edit')}</button></div>${categoryManagerLimitField(catPath,budgets)}</div><div class="category-subheading"><strong>Sub-categories &amp; limits</strong><button type="button" class="category-add-subcategory" disabled title="Adding new sub-categories is not supported yet">+ Add</button></div><div class="category-inline-list">${rowsForChildren(subcategories,catPath)}</div></div></article>`);
+    rows.push(`<article class="category-editor-group"><button type="button" class="category-editor-identity" aria-expanded="false" aria-controls="categoryBody_${catId}" data-action="toggle-category-editor" data-category-key="${catKey}"><span class="category-editor-icon" aria-hidden="true">${iconHtml(catNode.icon||'receipt_long')}</span><span class="category-editor-title"><strong>${safeText(getCategoryLabel(cat))}</strong><small>${subcategories.length} sub-categories</small></span>${iconHtml('keyboard_arrow_down','', 'category-editor-chevron')}</button><div class="category-editor-body" id="categoryBody_${catId}" hidden><div class="category-manager-field-head"><label for="cl_${safeText(catPathKey)}">Category name</label><span>Monthly cap</span></div><div class="category-manager-category-row"><div class="category-name-control"><input id="cl_${safeText(catPathKey)}" value="${safeText(getCategoryLabel(cat))}" data-path="${safeText(catPathKey)}" aria-label="${safeText(cat)} category name"><button type="button" class="category-inline-edit" aria-label="Edit category name" data-action="focus-prev-input">${iconHtml('edit')}</button></div>${categoryManagerLimitField(catPath,budgets)}</div><p class="category-cap-warning" role="status" hidden></p><div class="category-subheading"><strong>Sub-categories &amp; limits</strong><button type="button" class="category-add-subcategory" disabled title="Adding new sub-categories is not supported yet">+ Add</button></div><div class="category-inline-list">${rowsForChildren(subcategories,catPath)}</div></div></article>`);
   });
   wrap.innerHTML=rows.join('');
   updateCategoryManagerTotal();
@@ -398,6 +458,7 @@ function toggleCategoryEditor(category,button){
 }
 
 function openCategoriesManager(){
+  catMgrCursor=new Date((budgetCursor||new Date()).getFullYear(),(budgetCursor||new Date()).getMonth(),1);
   return window.MoneyNestUI.openCategoriesManager({renderCategoryManager});
 }
 
@@ -415,7 +476,8 @@ async function saveCategoryLabels(){
   });
   const previousLabels=categoryLabels;
   const previousBudgets=Object.fromEntries(Object.entries(catBudgetsByMonth).map(([month,values])=>[month,{...values}]));
-  const nextBudgets={...getCategoryBudgetsForMonth(budgetCursor)};
+  const activeCursor=getCatMgrCursor();
+  const nextBudgets={...getCategoryBudgetsForMonth(activeCursor)};
   CATS.forEach(cat=>delete nextBudgets[cat]);
   document.querySelectorAll('#catMgrFields input[data-budget-path]').forEach(input=>{
     let value;try{value=window.MoneyNestMoney.parseMoneyInput(input.value);}catch(error){value=NaN;}
@@ -424,7 +486,7 @@ async function saveCategoryLabels(){
     if(Number.isFinite(value)&&value>0&&path) nextBudgets[path]=toPaise(input.value);
   });
   categoryLabels=next;
-  setCategoryBudgetsForMonth(budgetCursor,nextBudgets);
+  setCategoryBudgetsForMonth(activeCursor,nextBudgets);
   if(!persistLocalChange()){
     categoryLabels=previousLabels;
     catBudgetsByMonth=previousBudgets;

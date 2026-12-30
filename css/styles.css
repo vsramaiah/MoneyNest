@@ -3973,3 +3973,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #wrap .time-picker-popover,
 #v-ins .csv-export-date-picker .date-picker-popover,
 #v-ins .reminder-date-picker .date-picker-popover{z-index:1100!important}
+
+/* Categories & Limits month switch and Copy last month toolbar */
+.category-manager-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.category-manager-month-switch{display:inline-flex;align-items:center;gap:4px;padding:3px;border:1px solid #D5D4CE;border-radius:999px;background:#F2F0EB}
+.category-manager-month-switch button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:#102359;cursor:pointer}
+.category-manager-month-switch button .material-symbols-rounded{font-size:18px}
+.category-manager-month-switch strong{min-width:74px;text-align:center;color:#102359;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.category-manager-copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #D5D4CE;border-radius:999px;background:#FFFFFF;color:#102359;font:600 12px 'Instrument Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.category-manager-copy-btn .material-symbols-rounded{font-size:16px}
+.category-manager-copy-btn:active,.category-manager-month-switch button:active{transform:scale(.96)}
+.category-cap-warning{margin:8px 0 0;padding:8px 10px;border:1px solid #F0D99B;border-radius:10px;background:#FBF0D2;color:#6B5A1E;font-size:12px;font-weight:500;line-height:1.4}
+.category-cap-warning[hidden]{display:none!important}
+.category-editor-group.has-cap-warning{border-color:#E5B94C!important}
+.category-editor-group.has-cap-warning .category-editor-title strong::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#D97707;vertical-align:middle}
+
+/* Prevent Welcome screen flash before boot/unlock on onboarded devices */
+html.mn-onboarded #setup{display:none!important}
+html.mn-pin-locked #pinLockScreen{display:flex!important}
