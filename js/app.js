@@ -189,7 +189,11 @@ const SUGG={
 const INCOME_ICONS=window.MoneyNestIcons.incomeIcons;
 
 let purchases=[],expenses=[],incomes=[],transfers=[],monthlyBudgets={},catBudgetsByMonth={},categoryLabels={},reminders=[],favorites=[],groceryItems=[];
-let accounts=[{id:'account-bank',name:'Account',type:'bank',openingPaise:0,archived:false}];
+let accounts=[
+  {id:'account-cash',name:'Cash',type:'cash',openingPaise:0,archived:false},
+  {id:'account-bank',name:'Account',type:'bank',openingPaise:0,archived:false},
+  {id:'account-credit',name:'Credit Card',type:'credit_card',openingPaise:0,archived:false}
+];
 let addMode='expense',expState={l1:null,l2:null,l3:null},addModeDrafts={};
 // Reference arrays for defaults so changes to STORES/PAYS propagate automatically
 let selSt=STORES[0],selPy=PAYS[1],groceryEntryMode='normal';

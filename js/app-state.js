@@ -9,7 +9,7 @@ function loadLocalState(){
   categoryLabels=state.categoryLabels;
   reminders=state.reminders;
   favorites=state.favorites;
-  accounts=window.MoneyNestAccounts.normalizeDefaultAccounts(state.accounts);
+  accounts=window.MoneyNestAccounts.ensureDefaultAccounts(state.accounts);
   groceryItems=state.groceryItems;
   window.__moneynestRepairs=state.repairs||0;
   window.__moneynestInvalidDates=state.invalidDates||0;
@@ -40,7 +40,7 @@ function applyState(data){
   categoryLabels=state.categoryLabels;
   reminders=state.reminders;
   favorites=state.favorites;
-  accounts=window.MoneyNestAccounts.normalizeDefaultAccounts(state.accounts);
+  accounts=window.MoneyNestAccounts.ensureDefaultAccounts(state.accounts);
   groceryItems=state.groceryItems;
   requestPersistentStorageAfterFirstEntry();
   // The data is already saved at this point, so a cache problem must not look like a failed restore.

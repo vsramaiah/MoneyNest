@@ -26,6 +26,16 @@
       .map(item => item.account);
   }
 
+  function ensureDefaultAccounts(accounts) {
+    const list = (accounts || []).map(account => ({ ...account }));
+    for (const [id, canonical] of Object.entries(defaultAccounts)) {
+      if (!list.some(account => account.id === id)) {
+        list.push({ id, name: canonical.name, type: canonical.type, openingPaise: 0, archived: false });
+      }
+    }
+    return normalizeDefaultAccounts(list);
+  }
+
   function migrateAccounts(state) {
     const accounts = [];
     const lookup = channel => {
@@ -120,5 +130,5 @@
       && !state.transfers.some(record => [record.accountId, record.fromAccountId, record.toAccountId].includes(id))
       && !(state.favorites || []).some(favorite => [favorite.record?.accountId, favorite.record?.fromAccountId, favorite.record?.toAccountId].includes(id));
   }
-  return { migrateAccounts, consolidateCreditCards, normalizeDefaultAccounts, accountBalances, canDeleteAccount };
+  return { migrateAccounts, consolidateCreditCards, normalizeDefaultAccounts, ensureDefaultAccounts, accountBalances, canDeleteAccount };
 });
